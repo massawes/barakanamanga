@@ -54,7 +54,7 @@ $isHome = $canonical === SITE_URL . '/';
             ],
             'address' => [
                 '@type' => 'PostalAddress',
-                'postOfficeBoxNumber' => 'P.O. Box 6560',
+                'postOfficeBoxNumber' => 'P.O. Box 8560',
                 'streetAddress' => 'Namanga, Longido District',
                 'addressLocality' => 'Namanga',
                 'addressRegion' => 'Arusha',
