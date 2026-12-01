@@ -44,8 +44,7 @@ $isHome = $canonical === SITE_URL . '/';
             'slogan' => 'Education for Liberty and Prosperity',
             'identifier' => ['@type' => 'PropertyValue', 'propertyID' => 'NECTA centre number', 'value' => 'S2911'],
             'url' => SCHOOL_URL . '/',
-            'telephone' => '+255695389537',
-            'email' => 'namanga@longido.dc.go.tz',
+            'email' => 'namangass@longidodc.go.tz',
             'logo' => SCHOOL_URL . '/assets/images/logo-square.png',
             'image' => [
                 SCHOOL_URL . '/assets/images/school/students-red.jpg',
