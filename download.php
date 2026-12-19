@@ -57,6 +57,9 @@ header('Content-Disposition: ' . $disposition . '; filename="' . $downloadName .
 header('Content-Length: ' . filesize($realFilePath));
 header('Cache-Control: private, max-age=0, must-revalidate');
 header('X-Content-Type-Options: nosniff');
+// SEO (2026-12-19): faili moja = anwani moja kwa Google. Search Console ilionyesha nakala 224
+// (download.php?id=X na download.php?id=X&mode=view). PDF: toleo la kusoma; mengine: la kupakua.
+header('Link: <' . SITE_URL . '/download.php?id=' . (int) $resource['id'] . ($extension === 'pdf' ? '&mode=view' : '') . '>; rel="canonical"');
 
 readfile($realFilePath);
 exit;
