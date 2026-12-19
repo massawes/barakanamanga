@@ -72,11 +72,17 @@ function nva_create_table(PDO $db): void
         device VARCHAR(10) NOT NULL DEFAULT '',
         browser VARCHAR(20) NOT NULL DEFAULT '',
         os VARCHAR(20) NOT NULL DEFAULT '',
+        human TINYINT(1) NOT NULL DEFAULT 1,
         user_label VARCHAR(80) NULL,
         created_at DATETIME NOT NULL,
         KEY site_time (site, created_at),
         KEY time_only (created_at)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+    // Jedwali la zamani (kabla ya 2026-12-19) halina safu 'human'.
+    $has = $db->query("SHOW COLUMNS FROM hits LIKE 'human'")->fetch();
+    if (!$has) {
+        $db->exec('ALTER TABLE hits ADD COLUMN human TINYINT(1) NOT NULL DEFAULT 1 AFTER os');
+    }
 }
 
 function nva_now(): DateTimeImmutable
@@ -87,7 +93,31 @@ function nva_now(): DateTimeImmutable
 /** Je, ni robot / programu (si mtu)? */
 function nva_is_bot(string $ua): bool
 {
-    return $ua === '' || (bool) preg_match('~bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp/|telegram|curl|wget|python|go-http|java/|okhttp|axios|node-fetch|libwww|httpclient|headless|lighthouse|pagespeed|monitor|uptime|scan|check|feed|validator|php/|guzzle~i', $ua);
+    // 2026-12-19: robots wa Tencent Cloud (43.x, 162.62.x) wanajifanya iPhone ya zamani "iPhone OS 13_2_3";
+    // hawapakui CSS wala picha. Pia Google-Read-Aloud, GoogleOther, ForestEngine.
+    return $ua === '' || (bool) preg_match('~bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp/|telegram|curl|wget|python|go-http|java/|okhttp|axios|node-fetch|libwww|httpclient|headless|lighthouse|pagespeed|monitor|uptime|scan|check|feed|validator|php/|guzzle|iPhone OS 13_2_3|google-read-aloud|googleother|google-inspectiontool|forestengine|^Mozilla/5\.0 \([^)]*\) AppleWebKit/[\d.]+$~i', $ua);
+}
+
+/**
+ * Je, ombi hili linaonyesha ni BROWSER HALISI ya mtu?
+ * - ana cookie yetu (alikubali cookie na amerudi), AU
+ * - browser imetuma vichwa vya Sec-Fetch (Chrome 76+, Safari 16.4+, Firefox 90+ hufanya hivi kila mtu anapofungua ukurasa;
+ *   programu za robots nyingi hazifanyi).
+ */
+function nva_is_human_request(bool $hasCookie): bool
+{
+    if ($hasCookie) {
+        return true;
+    }
+    $mode = strtolower((string) ($_SERVER['HTTP_SEC_FETCH_MODE'] ?? ''));
+    $dest = strtolower((string) ($_SERVER['HTTP_SEC_FETCH_DEST'] ?? ''));
+    return $mode === 'navigate' && $dest === 'document';
+}
+
+/** Cookie moja kwa mifumo yote ya *.namangasecondary.sc.tz (mtu mmoja = mgeni mmoja hata akitembelea tovuti + masomo + matokeo). */
+function nva_cookie_domain(string $host): ?string
+{
+    return str_ends_with($host, '.namangasecondary.sc.tz') || $host === 'namangasecondary.sc.tz' ? '.namangasecondary.sc.tz' : null;
 }
 
 function nva_device(string $ua): array
@@ -144,19 +174,34 @@ function nva_track(string $site, array $opt = []): void
         $now = nva_now();
         $secure = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
 
-        // Mgeni: cookie ya miaka 2. Bila cookie: kitambulisho cha siku (IP+kivinjari, hakihifadhi IP yenyewe).
-        $visitor = (string) ($_COOKIE['nva'] ?? '');
+        // Mgeni: cookie ya miaka 2 ('nvid' = ya pamoja kwa subdomain zote; 'nva' = ya zamani ya kila mfumo).
+        // Bila cookie: kitambulisho cha siku (IP+kivinjari, hakihifadhi IP yenyewe).
+        $visitor = '';
+        foreach (['nvid', 'nva'] as $ck) {
+            $v = (string) ($_COOKIE[$ck] ?? '');
+            if (preg_match('/^[a-f0-9]{16}$/', $v)) {
+                $visitor = $v;
+                break;
+            }
+        }
         $isNew = 0;
-        if (!preg_match('/^[a-f0-9]{16}$/', $visitor)) {
+        if ($visitor === '') {
             $visitor = substr(hash('sha256', ($_SERVER['REMOTE_ADDR'] ?? '') . '|' . $ua . '|' . $now->format('Y-m-d') . '|nva'), 0, 16);
             $isNew = 1;
         }
+        $human = nva_is_human_request($isNew === 0) ? 1 : 0;
         // Ziara (visit): mpya kama hakuna shughuli kwa dakika 30.
-        $visitStart = empty($_COOKIE['nva_s']) ? 1 : 0;
+        $visitStart = empty($_COOKIE['nva_s']) && empty($_COOKIE['nvs']) ? 1 : 0;
         if (!headers_sent()) {
             $c = ['path' => '/', 'secure' => $secure, 'httponly' => true, 'samesite' => 'Lax'];
-            setcookie('nva', $visitor, $c + ['expires' => time() + 730 * 86400]);
-            setcookie('nva_s', '1', $c + ['expires' => time() + 1800]);
+            $dom = nva_cookie_domain($host);
+            $cd = $dom ? $c + ['domain' => $dom] : $c;
+            setcookie('nvid', $visitor, $cd + ['expires' => time() + 730 * 86400]);
+            setcookie('nvs', '1', $cd + ['expires' => time() + 1800]);
+            if (isset($_COOKIE['nva']) || isset($_COOKIE['nva_s'])) { // ondoa cookie za zamani za mfumo huu tu
+                setcookie('nva', '', $c + ['expires' => time() - 3600]);
+                setcookie('nva_s', '', $c + ['expires' => time() - 3600]);
+            }
         }
 
         $ref = null;
@@ -166,7 +211,7 @@ function nva_track(string $site, array $opt = []): void
             $ref = substr($refHost, 0, 100);
         }
         [$device, $browser, $os] = nva_device($ua);
-        $row = [$site, substr($host, 0, 100), substr($path, 0, 191), $visitor, $isNew, $visitStart, $ref, $device, $browser, $os];
+        $row = [$site, substr($host, 0, 100), substr($path, 0, 191), $visitor, $isNew, $visitStart, $ref, $device, $browser, $os, $human];
         $userFn = $opt['user'] ?? null;
 
         register_shutdown_function(function () use ($row, $userFn, $now): void {
@@ -192,14 +237,15 @@ function nva_track(string $site, array $opt = []): void
                 }
                 $row[] = $user !== null && $user !== '' ? mb_substr((string) $user, 0, 80) : null;
                 $row[] = $now->format('Y-m-d H:i:s');
-                $sql = 'INSERT INTO hits (site, host, path, visitor, is_new, visit_start, ref_host, device, browser, os, user_label, created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)';
+                $sql = 'INSERT INTO hits (site, host, path, visitor, is_new, visit_start, ref_host, device, browser, os, human, user_label, created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)';
                 try {
                     $db->prepare($sql)->execute($row);
                 } catch (PDOException $e) {
-                    if (($e->errorInfo[0] ?? '') !== '42S02') {
+                    $state = $e->errorInfo[0] ?? '';
+                    if ($state !== '42S02' && $state !== '42S22') {
                         throw $e;
                     }
-                    nva_create_table($db);
+                    nva_create_table($db); // jedwali halipo (42S02) au safu 'human' haipo (42S22)
                     $db->prepare($sql)->execute($row);
                 }
                 if (mt_rand(1, 500) === 1) { // usafi: data ya zaidi ya miezi 26 inafutwa
@@ -291,7 +337,7 @@ function nva_render(array $allowed): string
     }
     $sites = $site === 'all' ? $allowed : [$site];
     $in = implode(',', array_fill(0, count($sites), '?'));
-    $W = "site IN ($in)";
+    $W = "site IN ($in) AND human = 1"; // watu halisi tu (robots wamewekwa human = 0)
 
     $now = nva_now();
     $today = $now->format('Y-m-d');
@@ -320,6 +366,7 @@ function nva_render(array $allowed): string
     $cLast = $count($lastMonthFrom, $monthStart . ' 00:00:00');
     $cAll = $count('2000-01-01 00:00:00');
     $first = nva_q($db, "SELECT MIN(created_at) f FROM hits WHERE $W", $sites)[0]['f'] ?? null;
+    $robotsToday = nva_v($db, "SELECT COUNT(DISTINCT visitor) FROM hits WHERE site IN ($in) AND human = 0 AND created_at >= ?", array_merge($sites, [$today . ' 00:00:00']));
 
     $monthNames = ['01' => 'Januari', '02' => 'Februari', '03' => 'Machi', '04' => 'Aprili', '05' => 'Mei', '06' => 'Juni',
         '07' => 'Julai', '08' => 'Agosti', '09' => 'Septemba', '10' => 'Oktoba', '11' => 'Novemba', '12' => 'Desemba'];
@@ -346,6 +393,7 @@ function nva_render(array $allowed): string
         ['Wageni mwezi huu', $cMonth['v'], nva_n($cMonth['s']) . ' ziara · ' . nva_n($cMonth['p']) . ' kurasa', 'gold'],
         ['Wageni mwezi uliopita', $cLast['v'], nva_n($cLast['s']) . ' ziara · ' . nva_n($cLast['p']) . ' kurasa', ''],
         ['Wageni wote', $cAll['v'], $first ? 'tangu ' . date('d/m/Y', strtotime($first)) : 'bado hakuna', ''],
+        ['Robots walioondolewa leo', $robotsToday, 'hawahesabiwi kwenye takwimu', ''],
     ];
     echo '<div class="nva-cards">';
     foreach ($cards as [$label, $num, $sub, $cls]) {
@@ -459,7 +507,9 @@ function nva_render(array $allowed): string
     echo '</div>';
 
     echo '<p class="nva-note">Wageni = watu tofauti (kila simu/kompyuta inahesabiwa mara moja). Ziara = kila mara mtu anapoingia (baada ya dakika 30 bila shughuli ni ziara mpya). '
-        . 'Kurasa = kila ukurasa uliofunguliwa. Robots (Google, WhatsApp preview n.k.) hazihesabiwi. Saa ni za Tanzania.</p>';
+        . 'Kurasa = kila ukurasa uliofunguliwa. Robots (Google, WhatsApp preview, programu zinazojifanya simu n.k.) hazihesabiwi: '
+        . 'mgeni anahesabiwa tu kama browser yake ni halisi. Mtu mmoja anayetembelea tovuti, masomo na matokeo anahesabiwa mara moja (tangu 19/12/2026). '
+        . 'Data ya kabla ya 19/12/2026 imesafishwa kwa makadirio. Saa ni za Tanzania.</p>';
     echo '</div>';
     return (string) ob_get_clean();
 }
