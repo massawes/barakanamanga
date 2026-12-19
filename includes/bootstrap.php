@@ -18,6 +18,14 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
+// Usalama (2026-12-19): tovuti nyingine haziwezi kuweka kurasa zetu ndani ya <iframe> (clickjacking),
+// na browser haipewi ruhusa ya kamera/maikrofoni/mahali kwa kurasa hizi.
+if (!headers_sent()) {
+    header('X-Frame-Options: SAMEORIGIN');
+    header("Content-Security-Policy: frame-ancestors 'self'");
+    header('Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()');
+}
+
 // Maintenance mode: visitors see a maintenance page while config/maintenance.on exists (see includes/maintenance.php).
 require_once __DIR__ . "/maintenance.php";
 maintenance_gate();

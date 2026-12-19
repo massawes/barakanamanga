@@ -24,11 +24,11 @@ if ($subjectSelected) {
     $subjectName = $level['subjects'][$selectedSubject]['name'];
     $blocks = national_exam_blocks($selectedExam, $selectedSubject, false);
     $pageTitle = $level['title'] . ' ' . $subjectName . ' Past Papers & Marking Schemes | Namanga Secondary School';
-    $pageDescription = 'NECTA ' . $level['title'] . ' ' . $subjectName . ' past papers with solutions (marking schemes), listed by year.';
+    $pageDescription = 'NECTA ' . $level['title'] . ' ' . $subjectName . ' past papers with solutions (marking schemes), listed by year. Mitihani iliyopita ya ' . $subjectName . ' pamoja na majibu.';
 } elseif ($examSelected) {
     $level = $exams[$selectedExam];
     $pageTitle = $level['title'] . ' Past Papers | Namanga Secondary School';
-    $pageDescription = 'NECTA ' . $level['label'] . ' past papers and marking schemes for all subjects.';
+    $pageDescription = 'NECTA ' . $level['label'] . ' past papers and marking schemes for all subjects. Mitihani ya taifa iliyopita na majibu yake, masomo yote.';
 } elseif ($schoolSubjectSelected) {
     $subjectName = SCHOOL_EXAM_SUBJECTS[$selectedForm][$selectedSubject];
     $schoolPapers = school_exam_papers($selectedForm, $selectedSubject, false);
@@ -63,7 +63,7 @@ if ($subjectSelected) {
         $counts[$form] = $total + school_exam_total($form, false);
     }
     $pageTitle = 'Theory Past Papers | Namanga Secondary School';
-    $pageDescription = 'NECTA national past papers (FTNA and CSEE) with marking schemes, plus Namanga Secondary School theory past papers for Form 1 to Form 4.';
+    $pageDescription = 'NECTA national past papers (FTNA and CSEE) with marking schemes, plus school past papers for Form 1 to Form 4. Mitihani iliyopita ya kidato cha pili na cha nne na majibu.';
 }
 
 if ($subjectSelected) {

@@ -16,11 +16,12 @@ $base = base_url();
 
 if ($examSelected) {
     $exam = $exams[$selected];
-    $pageTitle = $exam['label'] . ' (' . $exam['exam'] . ') Results | Namanga Secondary School';
-    $pageDescription = 'Namanga Secondary School (S2911) ' . $exam['exam'] . ' results by year, with direct links to the official NECTA pages.';
+    $sw = $selected === 'form4' ? 'Kidato cha Nne' : 'Kidato cha Pili';
+    $pageTitle = 'Matokeo ya ' . $sw . ' (' . $exam['exam'] . ') | ' . $exam['label'] . ' Results | Namanga Secondary School';
+    $pageDescription = 'Matokeo ya ' . $sw . ' (' . $exam['label'] . ' ' . $exam['exam'] . ') ya NECTA kwa kila mwaka, Shule ya Sekondari Namanga (S2911), Longido, Arusha. Namanga Secondary School ' . $exam['exam'] . ' results with links to the official NECTA pages.';
 } else {
-    $pageTitle = 'NECTA Results | Namanga Secondary School';
-    $pageDescription = 'Namanga Secondary School (S2911) NECTA results: Form 4 CSEE and Form 2 FTNA results by year, with direct links to the official NECTA pages.';
+    $pageTitle = 'Matokeo ya NECTA Kidato cha Pili na cha Nne | NECTA Results | Namanga Secondary School';
+    $pageDescription = 'Matokeo ya NECTA ya Kidato cha Nne (CSEE) na Kidato cha Pili (FTNA), Shule ya Sekondari Namanga (S2911). Namanga Secondary School Form 4 and Form 2 results by year, with links to the official NECTA pages.';
 }
 
 include __DIR__ . '/includes/header.php';
@@ -28,8 +29,8 @@ include __DIR__ . '/includes/header.php';
 
 <section class="page-header">
     <div class="container">
-        <h1>NECTA Results</h1>
-        <p><?= $examSelected ? e($exam['label'] . ' (' . $exam['exam'] . ') — official NECTA results for Namanga Secondary School.') : 'Choose a Form to see official NECTA results.' ?></p>
+        <h1><?= $examSelected ? e('Matokeo ya ' . $sw . ' (' . $exam['label'] . ' ' . $exam['exam'] . ')') : 'NECTA Results &middot; Matokeo ya NECTA' ?></h1>
+        <p><?= $examSelected ? e($exam['label'] . ' (' . $exam['exam'] . ') — official NECTA results for Namanga Secondary School. Matokeo rasmi ya NECTA ya Shule ya Sekondari Namanga.') : 'Choose a Form to see official NECTA results. Chagua kidato kuona matokeo rasmi ya NECTA.' ?></p>
     </div>
 </section>
 

@@ -11,7 +11,7 @@ try {
 }
 
 $pageTitle = 'Admissions | Namanga Secondary School';
-$pageDescription = 'Joining Namanga Secondary School: Form One selection, joining instructions and reporting.';
+$pageDescription = 'Joining Namanga Secondary School: Form One selection, joining instructions and reporting. Kujiunga kidato cha kwanza: waliochaguliwa, fomu ya kujiunga (joining instructions) na kuripoti.';
 $base = base_url();
 include __DIR__ . '/includes/header.php';
 ?>

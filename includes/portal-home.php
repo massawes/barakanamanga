@@ -15,8 +15,8 @@ $resourceCards = [
     'practical' => ['practical.php', 'Form 4 Practical', 'Form 4 practical examination papers for the science and computer subjects.', $counts['practical'], 'file', 'Open Practicals'],
 ];
 
-$pageTitle = 'Student Portal (Masomo) | Namanga Secondary School';
-$pageDescription = 'Namanga Secondary School Student Portal: free notes, NECTA and school theory past papers and Form 4 practicals for Form 1 to Form 4.';
+$pageTitle = 'Masomo: Notes na Mitihani Iliyopita (Past Papers) Kidato 1-4 | Namanga Secondary School';
+$pageDescription = 'Notes za kidato cha kwanza hadi cha nne, mitihani iliyopita ya NECTA (FTNA, CSEE) na majibu, bure. Namanga Secondary School Student Portal: free notes, past papers and Form 4 practicals.';
 $base = base_url();
 include __DIR__ . '/header.php';
 ?>

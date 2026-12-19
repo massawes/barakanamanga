@@ -21,13 +21,13 @@ if ($subjectSelected) {
     $examLevel = in_array($selectedForm, ['form1', 'form2'], true) ? 'ftna' : 'csee';
 
     $pageTitle = form_label($selectedForm) . ' ' . $subject['name'] . ' Notes | Namanga Secondary School';
-    $pageDescription = form_label($selectedForm) . ' ' . $subject['name'] . ' (' . $syllabusLabel . '): TIE textbook, syllabus and past papers — Namanga Secondary School, Longido, Arusha.';
+    $pageDescription = form_label($selectedForm) . ' ' . $subject['name'] . ' (' . $syllabusLabel . '): TIE textbook, syllabus and past papers. Notes za ' . $subject['name'] . ' ' . form_label_sw($selectedForm) . ' — Namanga Secondary School, Longido, Arusha.';
 } elseif ($formSelected) {
     $pageTitle = form_label($selectedForm) . ' Notes | Namanga Secondary School';
-    $pageDescription = form_label($selectedForm) . ' subjects (' . $syllabusLabel . ') with TIE textbooks, syllabus and past papers — Namanga Secondary School, Longido, Arusha.';
+    $pageDescription = form_label($selectedForm) . ' subjects (' . $syllabusLabel . ') with TIE textbooks, syllabus and past papers. Notes za ' . form_label_sw($selectedForm) . ' masomo yote — Namanga Secondary School, Longido, Arusha.';
 } else {
     $pageTitle = 'Notes | Namanga Secondary School';
-    $pageDescription = 'Free notes for every subject, Form 1 to Form 4, from Namanga Secondary School (S.2911), Longido, Arusha, Tanzania. TIE textbooks, syllabus and past papers.';
+    $pageDescription = 'Free notes for every subject, Form 1 to Form 4. Notes za kidato cha kwanza hadi cha nne, masomo yote, bure. Namanga Secondary School (S.2911), Longido, Arusha. TIE textbooks, syllabus and past papers.';
 }
 
 if ($subjectSelected) {

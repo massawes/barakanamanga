@@ -382,6 +382,12 @@ function format_date(string $datetime): string
     return $ts ? date('d M Y', $ts) : '';
 }
 
+/** Jina la Kiswahili la kidato (kwa maneno ya kutafutia Google). */
+function form_label_sw(?string $formLevel): string
+{
+    return ['form1' => 'Kidato cha Kwanza', 'form2' => 'Kidato cha Pili', 'form3' => 'Kidato cha Tatu', 'form4' => 'Kidato cha Nne'][$formLevel] ?? '';
+}
+
 function form_label(?string $formLevel): string
 {
     $map = [

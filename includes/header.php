@@ -18,6 +18,9 @@ $isHome = $canonical === SITE_URL . '/';
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title><?= e($pageTitle) ?></title>
 <meta name="description" content="<?= e($pageDescription) ?>">
+<meta name="keywords" content="<?= is_portal()
+    ? 'notes za kidato cha kwanza, notes za kidato cha pili, notes za kidato cha tatu, notes za kidato cha nne, mitihani iliyopita, past papers, NECTA past papers, FTNA, CSEE, marking schemes, form 1 notes, form 2 notes, form 3 notes, form 4 notes, Namanga Secondary School'
+    : 'Namanga Secondary School, Shule ya Sekondari Namanga, Namanga Sekondari, S2911, matokeo ya kidato cha nne, matokeo ya kidato cha pili, matokeo ya form four, matokeo ya form two, NECTA results, CSEE, FTNA, kujiunga kidato cha kwanza, shule ya sekondari Longido, shule ya sekondari Arusha, Namanga, Longido, Arusha, Tanzania' ?>">
 <?php if ($noindex): ?>
 <meta name="robots" content="noindex, follow">
 <?php else: ?>
@@ -38,7 +41,7 @@ $isHome = $canonical === SITE_URL . '/';
             '@type' => 'HighSchool',
             '@id' => SCHOOL_URL . '/#school',
             'name' => 'Namanga Secondary School',
-            'alternateName' => ['Namanga Secondary', 'Namanga Secondary School Tanzania', 'Namanga School', 'Namanga Website', 'namangasecondary.sc.tz'],
+            'alternateName' => ['Shule ya Sekondari Namanga', 'Namanga Sekondari', 'Namanga Secondary', 'Namanga Secondary School Tanzania', 'Namanga School', 'Namanga Website', 'namangasecondary.sc.tz'],
             'description' => 'Secondary school in Namanga, Longido District, Arusha, Tanzania (NECTA centre S2911), offering Form 1 to Form 4 education. Motto: Education for Liberty and Prosperity.',
             'disambiguatingDescription' => 'The Tanzanian Namanga Secondary School in Longido District, Arusha Region (NECTA S2911), not the school of the same name in Namanga, Kenya.',
             'slogan' => 'Education for Liberty and Prosperity',

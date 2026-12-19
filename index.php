@@ -65,8 +65,8 @@ $quickLinks = [
     [site_link('results.php'), 'star', 'NECTA Results', 'Our Form Two (FTNA) and Form Four (CSEE) results.'],
 ];
 
-$pageTitle = 'Namanga Secondary School | Longido, Arusha, Tanzania';
-$pageDescription = 'Official website of Namanga Secondary School (NECTA S2911), a government co-educational secondary school in Namanga, Longido District, Arusha, Tanzania. News, admissions, academics and results.';
+$pageTitle = 'Namanga Secondary School | Shule ya Sekondari Namanga, Longido, Arusha';
+$pageDescription = 'Official website of Namanga Secondary School (NECTA S2911), Longido, Arusha, Tanzania. Matokeo ya kidato cha pili na cha nne (FTNA, CSEE), notes, past papers, admissions and news.';
 $base = base_url();
 include __DIR__ . '/includes/header.php';
 ?>
@@ -251,6 +251,37 @@ document.addEventListener('DOMContentLoaded', function () {
                     <span class="photo-caption">Students at a school assembly</span>
                 </div>
             </div>
+        </div>
+    </div>
+</section>
+
+<?php $portal = rtrim(other_site_home(), '/'); ?>
+<section class="home-about home-swahili" lang="sw" aria-labelledby="home-sw-title">
+    <div class="container">
+        <span class="eyebrow">Kwa Kiswahili</span>
+        <h2 class="school-h2" id="home-sw-title">Karibu Shule ya Sekondari Namanga</h2>
+        <p><strong>Shule ya Sekondari Namanga</strong> (Namanga Secondary School) ni shule ya sekondari ya serikali ya
+        wavulana na wasichana iliyoko kata ya Namanga, Wilaya ya Longido, Mkoa wa Arusha, mpakani mwa Tanzania na Kenya.
+        Tunatoa elimu ya sekondari ngazi ya kawaida (O-Level), Kidato cha Kwanza hadi Kidato cha Nne.
+        Namba ya kituo cha mitihani ya NECTA ni <strong>S2911</strong>.</p>
+        <p>Kwenye tovuti hii utapata matokeo ya mitihani ya taifa ya NECTA ya Kidato cha Pili (FTNA) na Kidato cha Nne (CSEE),
+        matokeo ya mitihani ya shule ya Kidato cha Kwanza hadi cha Nne, notes za masomo yote, mitihani iliyopita (past papers)
+        pamoja na majibu yake, na taarifa za kujiunga na Kidato cha Kwanza.</p>
+        <div class="quick-grid">
+            <?php foreach ([
+                [site_link('results.php?form=form4'), 'star', 'Matokeo ya Kidato cha Nne', 'CSEE (Form 4) &mdash; matokeo rasmi ya NECTA kwa kila mwaka.'],
+                [site_link('results.php?form=form2'), 'star', 'Matokeo ya Kidato cha Pili', 'FTNA (Form 2) &mdash; matokeo rasmi ya NECTA kwa kila mwaka.'],
+                ['https://results.namangasecondary.sc.tz', 'results', 'Matokeo ya Mitihani ya Shule', 'Kidato cha 1 hadi 4: matokeo ya muhula na mitihani ya shule kwa wazazi na wanafunzi.'],
+                [$portal . '/notes.php', 'notes', 'Notes za Kidato cha 1&ndash;4', 'Notes, vitabu vya TIE na mihtasari (syllabus) kwa masomo yote, bure.'],
+                [$portal . '/theory.php', 'practical', 'Mitihani Iliyopita (Past Papers)', 'Mitihani ya taifa FTNA na CSEE pamoja na majibu (marking schemes).'],
+                [site_link('admissions.php'), 'students', 'Kujiunga Kidato cha Kwanza', 'Taarifa za kuchaguliwa, kuripoti na mahitaji ya Kidato cha Kwanza.'],
+            ] as [$href, $icon, $title, $text]): ?>
+                <a class="quick-tile" href="<?= e($href) ?>">
+                    <span class="quick-icon"><?= svg_icon($icon, 'icon-svg') ?></span>
+                    <span class="quick-title"><?= $title ?></span>
+                    <span class="quick-text"><?= $text ?></span>
+                </a>
+            <?php endforeach; ?>
         </div>
     </div>
 </section>

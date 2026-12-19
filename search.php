@@ -1,15 +1,18 @@
 <?php
 require_once __DIR__ . '/includes/bootstrap.php';
 
-$query = trim($_GET['q'] ?? '');
+// Usalama: q lazima iwe maandishi (si array), urefu wa juu herufi 100; % na _ za mtumiaji ni herufi za kawaida.
+$query = $_GET['q'] ?? '';
+$query = is_string($query) ? trim(mb_substr(preg_replace('/[\x00-\x1F\x7F]/u', ' ', $query) ?? '', 0, 100)) : '';
 $results = [];
 
-if ($query !== '') {
-    $like = '%' . $query . '%';
+if (mb_strlen($query) >= 2) {
+    $like = '%' . addcslashes($query, '%_\\') . '%';
     $stmt = $pdo->prepare(
         "SELECT * FROM resources
          WHERE (title LIKE :q1 OR description LIKE :q2) AND resource_type NOT IN ('summary', 'software', 'others')
-         ORDER BY resource_type, FIELD(form_level,'form1','form2','form3','form4'), year DESC, created_at DESC"
+         ORDER BY resource_type, FIELD(form_level,'form1','form2','form3','form4'), year DESC, created_at DESC
+         LIMIT 200"
     );
     $stmt->execute(['q1' => $like, 'q2' => $like]);
     $results = $stmt->fetchAll();
@@ -25,7 +28,7 @@ include __DIR__ . '/includes/header.php';
     <div class="container">
         <h1>Search Resources</h1>
         <form action="<?= e($base) ?>/search.php" method="get" class="page-search-form">
-            <input type="text" name="q" placeholder="Search notes and past papers..." value="<?= e($query) ?>">
+            <input type="text" name="q" maxlength="100" placeholder="Search notes and past papers... / Tafuta notes na mitihani..." value="<?= e($query) ?>">
             <button type="submit" class="btn btn-primary">Search</button>
         </form>
     </div>
@@ -33,7 +36,7 @@ include __DIR__ . '/includes/header.php';
 
 <section class="page-content">
     <div class="container">
-        <?php if ($query === ''): ?>
+        <?php if (mb_strlen($query) < 2): ?>
             <p class="empty-state">Type a keyword above to search all resources.</p>
         <?php else: ?>
             <h2 class="section-title">Search Results for: "<?= e($query) ?>"</h2>

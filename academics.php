@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/includes/bootstrap.php';
 $pageTitle = 'Academics | Namanga Secondary School';
-$pageDescription = 'Academics at Namanga Secondary School: O-Level Form 1 to Form 4, the subjects we teach, national examinations (FTNA and CSEE) and support for students.';
+$pageDescription = 'Academics at Namanga Secondary School: O-Level Form 1 to Form 4, subjects, national examinations (FTNA and CSEE). Masomo ya kidato cha kwanza hadi cha nne na mitihani ya taifa.';
 $base = base_url();
 include __DIR__ . '/includes/header.php';
 ?>
