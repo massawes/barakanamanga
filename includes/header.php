@@ -19,8 +19,8 @@ $isHome = $canonical === SITE_URL . '/';
 <title><?= e($pageTitle) ?></title>
 <meta name="description" content="<?= e($pageDescription) ?>">
 <meta name="keywords" content="<?= is_portal()
-    ? 'notes za kidato cha kwanza, notes za kidato cha pili, notes za kidato cha tatu, notes za kidato cha nne, mitihani iliyopita, past papers, NECTA past papers, FTNA, CSEE, marking schemes, form 1 notes, form 2 notes, form 3 notes, form 4 notes, Namanga Secondary School'
-    : 'Namanga Secondary School, Shule ya Sekondari Namanga, Namanga Sekondari, S2911, matokeo ya kidato cha nne, matokeo ya kidato cha pili, matokeo ya form four, matokeo ya form two, NECTA results, CSEE, FTNA, kujiunga kidato cha kwanza, shule ya sekondari Longido, shule ya sekondari Arusha, Namanga, Longido, Arusha, Tanzania' ?>">
+    ? 'notes za kidato cha kwanza, notes za kidato cha pili, notes za kidato cha tatu, notes za kidato cha nne, mitihani iliyopita, past papers, NECTA past papers, FTNA, CSEE, marking schemes, form 1 notes, form 2 notes, form 3 notes, form 4 notes, free notes Tanzania, O-Level notes, secondary school notes Tanzania, form four past papers, form two past papers, TIE books, syllabus, notes za O-Level, masomo ya sekondari, Namanga Secondary School'
+    : 'Namanga Secondary School, Shule ya Sekondari Namanga, Namanga Sekondari, S2911, matokeo ya kidato cha nne, matokeo ya kidato cha pili, matokeo ya form four, matokeo ya form two, NECTA results, CSEE, FTNA, kujiunga kidato cha kwanza, shule ya sekondari Longido, shule ya sekondari Arusha, schools in Tanzania, secondary schools in Tanzania, secondary schools in Arusha, schools in Arusha, schools in Longido, government secondary schools in Tanzania, O-Level schools Tanzania, co-education secondary school, girls boarding school Arusha, shule za sekondari Tanzania, shule za sekondari Arusha, shule za serikali, Namanga, Longido, Arusha, Tanzania' ?>">
 <?php if ($noindex): ?>
 <meta name="robots" content="noindex, follow">
 <?php else: ?>

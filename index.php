@@ -263,7 +263,8 @@ document.addEventListener('DOMContentLoaded', function () {
         <p><strong>Shule ya Sekondari Namanga</strong> (Namanga Secondary School) ni shule ya sekondari ya serikali ya
         wavulana na wasichana iliyoko kata ya Namanga, Wilaya ya Longido, Mkoa wa Arusha, mpakani mwa Tanzania na Kenya.
         Tunatoa elimu ya sekondari ngazi ya kawaida (O-Level), Kidato cha Kwanza hadi Kidato cha Nne.
-        Namba ya kituo cha mitihani ya NECTA ni <strong>S2911</strong>.</p>
+        Namba ya kituo cha mitihani ya NECTA ni <strong>S2911</strong>. Ni mojawapo ya shule za sekondari za serikali za Mkoa wa Arusha, Tanzania.</p>
+        <p lang="en">Looking for <strong>secondary schools in Tanzania</strong> or <strong>schools in Arusha</strong>? Namanga Secondary School is a government O-Level school (Form 1 to Form 4) for boys and girls in Longido District, Arusha Region, with a girls&rsquo; dormitory, an ICT lab, free online notes and past papers, and NECTA results published here every year.</p>
         <p>Kwenye tovuti hii utapata matokeo ya mitihani ya taifa ya NECTA ya Kidato cha Pili (FTNA) na Kidato cha Nne (CSEE),
         matokeo ya mitihani ya shule ya Kidato cha Kwanza hadi cha Nne, notes za masomo yote, mitihani iliyopita (past papers)
         pamoja na majibu yake, na taarifa za kujiunga na Kidato cha Kwanza.</p>
