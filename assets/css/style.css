@@ -3155,3 +3155,51 @@ body.nav-open .assistant-widget { display: none; }
 .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 @media (max-width: 600px) { .form-row-2 { grid-template-columns: 1fr; } }
 .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* New NECTA results (2026-12-24): alert bar on every page, card on the home photo, news card, results table */
+.new-badge {
+    display: inline-block; padding: 2px 9px; border-radius: 999px; background: #C62828; color: #fff;
+    font-family: var(--font-heading); font-size: 0.72rem; font-weight: 700; letter-spacing: .04em; line-height: 1.5;
+    vertical-align: middle; animation: new-blink 1.4s ease-in-out infinite;
+}
+@keyframes new-blink { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .new-badge { animation: none; } }
+.results-alert {
+    display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px 12px; padding: 10px 16px;
+    background: var(--gold); color: var(--navy); font-size: 0.95rem; line-height: 1.4; text-align: center;
+}
+.results-alert:hover { background: #FFD457; color: var(--navy); }
+.results-alert-go { font-weight: 700; text-decoration: underline; white-space: nowrap; }
+.hero-results {
+    margin-top: 18px; max-width: 620px; padding: 16px 18px; border-radius: 14px;
+    background: rgba(20, 14, 50, .82); border: 1px solid rgba(255, 200, 46, .55); color: #fff;
+}
+.hero-results-title { margin: 0 0 10px; font-family: var(--font-heading); font-weight: 700; font-size: 1.2rem; line-height: 1.35; }
+.hero-divs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.hero-div { padding: 8px 4px; border-radius: 10px; background: #fff; color: var(--navy); text-align: center; line-height: 1.25; }
+.hero-div b { display: block; font-family: var(--font-heading); font-size: 1.5rem; }
+.hero-div span { font-size: 0.74rem; }
+.hero-results-note { margin: 10px 0 0; font-size: 0.93rem; }
+.hero-results-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.hero-results-share { border: 2px solid #fff; color: #fff; }
+.hero-results-share:hover { background: #fff; color: var(--navy); }
+.newsroom-results {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 10px;
+    background: var(--navy); color: #fff; text-align: center; font-size: 0.86rem; line-height: 1.35;
+}
+.newsroom-results strong { color: var(--gold); font-family: var(--font-heading); font-size: 1.4rem; }
+.newsroom-results-tap { text-decoration: underline; font-weight: 600; }
+.results-direct { text-align: center; margin: 0 0 22px; }
+.results-summary { background: var(--white); border-radius: 14px; box-shadow: var(--card-shadow); padding: 18px; margin-bottom: 22px; max-width: 640px; }
+.results-summary h3 { margin: 0 0 12px; color: var(--navy); font-size: 1.1rem; }
+.results-summary table { width: 100%; border-collapse: collapse; text-align: center; }
+.results-summary th, .results-summary td { padding: 9px 6px; border: 1px solid var(--border-color); }
+.results-summary thead th { background: var(--navy); color: #fff; }
+.results-summary .is-total > * { background: var(--cream); font-weight: 700; }
+.results-summary p { margin: 14px 0 0; }
+@media (max-width: 520px) {
+    .hero-results { padding: 14px 12px; }
+    .hero-divs { gap: 5px; }
+    .hero-div b { font-size: 1.2rem; }
+    .hero-div span { font-size: 0.62rem; }
+}

@@ -89,3 +89,8 @@ so the owner can continue from any terminal. The owner writes Swahili: reply in 
   Alumni register = Form Four leavers ONLY: 'Last class' select (Form Two) removed; last_form always 'Form Four';
   label "Year you completed Form Four". Commit 001d35e, deployed (maintenance on/off around it), live checked.
   Global memory for any terminal: C:\Users\admin\.claude\CLAUDE.md.
+- 2026-12-24: **FTNA 2026 RESULTS LIVE + ALERTS** (owner). NECTA moved FTNA 2026 to matokeo.necta.go.tz (old: onlinesys), so the checker
+  missed it. includes/necta-results.php now tries both hosts and S2911/s2911, reads divisions + GPA from the page (necta_parse_summary)
+  and saves them under 'details' in uploads/.necta-results.json. necta_headline() = newest find; shown automatically (CSEE too, when out):
+  card on the home photo, alert bar on every page of both sites + blinking NEW badge (NECTA_NEW_DAYS = 45 days), news card,
+  announcement, WhatsApp share, division table on results.php?form=. No numbers are typed by hand.

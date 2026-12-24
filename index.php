@@ -46,6 +46,9 @@ foreach (NECTA_EXAMS as $form => $exam) {
     }
 }
 
+// The results found most recently, shown on the big photo, in the news and in the announcements.
+$nectaTop = necta_headline();
+
 // Latest photos from the Gallery.
 $latestPhotos = [];
 try {
@@ -91,6 +94,25 @@ $highlights = [
         <div class="container">
             <h1 class="hero-single-title">Namanga Secondary School</h1>
             <p class="hero-single-motto">Education for Liberty and Prosperity</p>
+            <?php if ($nectaTop): ?>
+            <div class="hero-results">
+                <p class="hero-results-title"><?php if ($nectaTop['is_new']): ?><span class="new-badge">NEW</span> <?php endif; ?><?= e($nectaTop['label'] . ' (' . $nectaTop['exam'] . ') ' . $nectaTop['year'] . ' Results') ?></p>
+                <?php if (!empty($nectaTop['div'])): ?>
+                    <?php $divTotals = $nectaTop['div']['T']; $sat = array_sum($divTotals); $passed = $sat - $divTotals[4]; ?>
+                    <div class="hero-divs">
+                        <?php foreach (['I', 'II', 'III', 'IV', '0'] as $i => $divName): ?>
+                            <div class="hero-div"><b><?= $divTotals[$i] ?></b><span>Division <?= $divName ?></span></div>
+                        <?php endforeach; ?>
+                    </div>
+                    <p class="hero-results-note"><?= $passed === $sat ? "All $sat students with results passed" : "$passed of $sat students with results passed" ?><?php
+                        if (!empty($nectaTop['gpa'])): ?> &middot; School GPA <?= e($nectaTop['gpa']) ?><?= !empty($nectaTop['grade']) ? ', Grade ' . e($nectaTop['grade']) : '' ?><?php endif; ?></p>
+                <?php endif; ?>
+                <div class="hero-results-actions">
+                    <a class="btn btn-gold" href="<?= e($nectaTop['url']) ?>" target="_blank" rel="noopener">View results / Tazama matokeo</a>
+                    <a class="btn hero-results-share" href="<?= e(necta_share_url($nectaTop)) ?>" target="_blank" rel="noopener">Share on WhatsApp</a>
+                </div>
+            </div>
+            <?php endif; ?>
         </div>
     </div>
 </section>
@@ -332,6 +354,22 @@ document.addEventListener('DOMContentLoaded', function () {
                     <div class="newsroom-cards">
                         <?php foreach ($latestNews as $i => $item): ?>
                             <?php $link = site_link('announcements.php?id=' . (int) $item['id']); ?>
+                            <?php if ($nectaTop && $item['title'] === $nectaTop['title']): // Results: a card with the numbers that opens the results. ?>
+                            <article class="newsroom-card">
+                                <a href="<?= e($nectaTop['url']) ?>" target="_blank" rel="noopener" class="newsroom-card-img newsroom-results">
+                                    <?php if ($nectaTop['is_new']): ?><span class="new-badge">NEW</span><?php endif; ?>
+                                    <strong><?= e($nectaTop['exam'] . ' ' . $nectaTop['year']) ?></strong>
+                                    <?php if (!empty($nectaTop['div'])): ?><span>Division I: <?= $nectaTop['div']['T'][0] ?> &middot; Division II: <?= $nectaTop['div']['T'][1] ?></span><?php endif; ?>
+                                    <span class="newsroom-results-tap">Tap to see the results</span>
+                                </a>
+                                <div class="newsroom-card-body">
+                                    <time datetime="<?= e($item['published_on']) ?>"><?= e(date('d M Y', strtotime($item['published_on']))) ?></time>
+                                    <h4><a href="<?= e($nectaTop['url']) ?>" target="_blank" rel="noopener"><?= e($item['title']) ?></a></h4>
+                                    <p><?= e(necta_summary_sentence($nectaTop)) ?></p>
+                                    <a class="news-more" href="<?= e($link) ?>">Read more</a>
+                                </div>
+                            </article>
+                            <?php continue; endif; ?>
                             <article class="newsroom-card">
                                 <a href="<?= e($link) ?>" class="newsroom-card-img"><img src="<?= e($newsPhoto($item, $i)) ?>" alt="" loading="lazy"></a>
                                 <div class="newsroom-card-body">
@@ -352,6 +390,14 @@ document.addEventListener('DOMContentLoaded', function () {
             <aside class="newsroom-notices" aria-label="Announcements">
                 <h3 class="newsroom-head">Announcements</h3>
                 <ul class="notice-list">
+                    <?php if ($nectaTop && $nectaTop['is_new']): ?>
+                        <li>
+                            <a href="<?= e($nectaTop['url']) ?>" target="_blank" rel="noopener">
+                                <span class="notice-date notice-date-icon"><?= svg_icon('star', 'icon-svg') ?></span>
+                                <span class="notice-text"><span class="new-badge">NEW</span> <strong><?= e($nectaTop['title']) ?>.</strong> Tap to see them.</span>
+                            </a>
+                        </li>
+                    <?php endif; ?>
                     <?php if ($nectaLatest): ?>
                         <li>
                             <a href="<?= e(site_link('results.php')) ?>">

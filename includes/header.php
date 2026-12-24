@@ -99,4 +99,12 @@ $isHome = $canonical === SITE_URL . '/';
 <body>
 <?= maintenance_banner() ?>
 <?php include __DIR__ . '/navbar.php'; ?>
+<?php $nectaNews = necta_headline(); ?>
+<?php if ($nectaNews && $nectaNews['is_new']): // New NECTA results: seen on every page of both websites. ?>
+<a class="results-alert" href="<?= e($nectaNews['url']) ?>" target="_blank" rel="noopener">
+    <span class="new-badge">NEW</span>
+    <span class="results-alert-text"><strong><?= e($nectaNews['title']) ?></strong> <span class="results-alert-sw" lang="sw">Matokeo ya <?= e($nectaNews['sw']) ?> yametoka</span></span>
+    <span class="results-alert-go">View results &rsaquo;</span>
+</a>
+<?php endif; ?>
 <main>
