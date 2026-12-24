@@ -94,3 +94,4 @@ so the owner can continue from any terminal. The owner writes Swahili: reply in 
   and saves them under 'details' in uploads/.necta-results.json. necta_headline() = newest find; shown automatically (CSEE too, when out):
   card on the home photo, alert bar on every page of both sites + blinking NEW badge (NECTA_NEW_DAYS = 45 days), news card,
   announcement, WhatsApp share, division table on results.php?form=. No numbers are typed by hand.
+- 2026-12-24: OWNER: WhatsApp icon (navbar.php) uses the SCHOOL number 255755958326; never put the owner's personal number on the website.
