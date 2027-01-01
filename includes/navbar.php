@@ -100,9 +100,7 @@ $socialLinks = [
         </ul>
         <?php if (is_admin_logged_in()): ?>
             <a href="<?= e($base) ?>/admin/dashboard.php" class="top-login">Dashboard</a>
-        <?php else: ?>
-            <a href="<?= e($base) ?>/admin/login.php" class="top-login">Staff Login</a>
-        <?php endif; ?>
+        <?php endif; // Staff login: small link at the very bottom of the footer only (owner 2027-01-01). ?>
     </div>
 </div>
 <?php // Big white header (owner 2026-11-08, like atc.ac.tz): coat of arms | names + motto | school logo. ?>
@@ -188,13 +186,11 @@ $socialLinks = [
                 <li class="nav-site-switch">
                     <a href="<?= e($siteSwitch[1]) ?>" class="site-switch-btn"><?= svg_icon(is_portal() ? 'school' : 'notes', 'icon-svg icon-svg-small') ?> <?= e($siteSwitch[0]) ?></a>
                 </li>
+                <?php if (is_admin_logged_in()): ?>
                 <li class="nav-auth">
-                    <?php if (is_admin_logged_in()): ?>
-                        <a href="<?= e($base) ?>/admin/dashboard.php" class="nav-auth-link">Dashboard</a>
-                    <?php else: ?>
-                        <a href="<?= e($base) ?>/admin/login.php" class="nav-auth-link">Staff Login</a>
-                    <?php endif; ?>
+                    <a href="<?= e($base) ?>/admin/dashboard.php" class="nav-auth-link">Dashboard</a>
                 </li>
+                <?php endif; ?>
             </ul>
         </nav>
     </div>

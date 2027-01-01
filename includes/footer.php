@@ -52,13 +52,13 @@
                     <li><a href="<?= e(site_link('alumni.php')) ?>">Alumni (former students)</a></li>
                     <li><a href="<?= e(other_site_home()) ?>">Student Portal (Masomo)</a></li>
                 <?php endif; ?>
-                <li><a href="<?= e($base) ?>/admin/login.php">Staff Login</a></li>
             </ul>
         </div>
     </div>
     <div class="footer-bottom">
         <p>This website is developed and maintained by <strong>Namanga Secondary School</strong></p>
         <p>&copy; <?= date('Y') ?> Namanga Secondary School. All Rights Reserved.</p>
+        <p class="footer-staff"><a href="<?= e($base) ?>/admin/login.php" rel="nofollow">Staff login</a></p>
     </div>
 </footer>
 <?php if (is_portal()) { include __DIR__ . '/assistant-widget.php'; } // Ask AI belongs to the Student Portal ?>

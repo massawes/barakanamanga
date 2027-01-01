@@ -92,8 +92,10 @@ $highlights = [
 <section class="hero-single" style="background-image: url('<?= e($heroUrl) ?>');" aria-label="Namanga Secondary School">
     <div class="hero-single-overlay">
         <div class="container">
+            <div class="hero-single-head">
             <h1 class="hero-single-title">Namanga Secondary School</h1>
             <p class="hero-single-motto">Education for Liberty and Prosperity</p>
+            </div>
             <?php if ($nectaTop): ?>
             <div class="hero-results">
                 <p class="hero-results-title"><?php if ($nectaTop['is_new']): ?><span class="new-badge">NEW</span> <?php endif; ?><?= e($nectaTop['label'] . ' (' . $nectaTop['exam'] . ') ' . $nectaTop['year'] . ' Results') ?></p>
@@ -238,12 +240,12 @@ document.addEventListener('DOMContentLoaded', function () {
             <div class="service">
                 <span class="service-icon"><?= svg_icon('notes', 'icon-svg') ?></span>
                 <h3>Student Portal</h3>
-                <p>Free notes, NECTA and school past papers and Form 4 practicals online at <a href="<?= e(other_site_home()) ?>">masomo.namangasecondary.sc.tz</a>.</p>
+                <p>Free notes, NECTA and school past papers and Form 4 practicals online at <a href="<?= e(other_site_home()) ?>">masomo.<wbr>namangasecondary.sc.tz</a>.</p>
             </div>
             <div class="service">
                 <span class="service-icon"><?= svg_icon('results', 'icon-svg') ?></span>
                 <h3>Results Online</h3>
-                <p>Parents check their child&rsquo;s term and examination results at <a href="https://results.namangasecondary.sc.tz">results.namangasecondary.sc.tz</a>.</p>
+                <p>Parents check their child&rsquo;s term and examination results at <a href="https://results.namangasecondary.sc.tz">results.<wbr>namangasecondary.sc.tz</a>.</p>
             </div>
         </div>
     </div>

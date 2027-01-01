@@ -3203,3 +3203,61 @@ body.nav-open .assistant-widget { display: none; }
     .hero-div b { font-size: 1.2rem; }
     .hero-div span { font-size: 0.62rem; }
 }
+
+/* ---------------- Centred, aligned layout (owner 2027-01-01) ---------------- */
+/* Header: equal space on both sides, so the names are in the true centre of the page */
+.gov-header-inner { display: grid; grid-template-columns: 1fr auto 1fr; }
+.gov-arms { justify-self: end; }
+.gov-logo { justify-self: start; }
+.top-bar-inner { justify-content: center; }
+@media (max-width: 1100px) { .navbar { justify-content: center; } }
+
+/* Home photo: name at the top, results card at the bottom, the students' faces clear between them */
+.hero-single { align-items: stretch; min-height: clamp(440px, 48vw, 640px); }
+.hero-single-overlay {
+    display: flex; padding: 24px 0;
+    background: linear-gradient(to bottom, rgba(20, 14, 50, .72) 0, rgba(20, 14, 50, 0) 32%, rgba(20, 14, 50, 0) 55%, rgba(20, 14, 50, .8) 100%);
+}
+.hero-single-overlay > .container {
+    width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 130px; text-align: center;
+}
+.hero-results-actions { justify-content: center; }
+.hero-results-actions, .btn-row { align-items: stretch; }
+.hero-results-actions .btn, .btn-row .btn { display: inline-flex; align-items: center; justify-content: center; }
+
+/* Cards: picture or icon on top, words centred under it, all the same height */
+.highlight {
+    flex-direction: column; justify-content: flex-start; text-align: center; gap: 14px; padding: 20px;
+    background: var(--white); border-radius: var(--radius); box-shadow: var(--card-shadow);
+}
+.quick-tile, .service { text-align: center; }
+.quick-icon, .service-icon { margin-left: auto; margin-right: auto; }
+.service a { display: inline-block; font-size: .84rem; word-break: normal; overflow-wrap: anywhere; }
+
+/* Head of School: photo, name and title on one centre line */
+.head-message-person { text-align: center; }
+.head-message-text p { text-align: left; }
+
+/* Subjects and Swahili links: a short last row stays in the middle */
+.dept-grid { display: flex; flex-wrap: wrap; justify-content: center; }
+.dept-tile { flex: 0 0 calc((100% - 70px) / 6); }
+.dept-front { font-size: .92rem; overflow-wrap: anywhere; }
+@media (max-width: 1100px) { .dept-tile { flex-basis: calc((100% - 28px) / 3); } }
+@media (max-width: 600px) { .dept-tile { flex-basis: calc((100% - 14px) / 2); } .dept-front { font-size: .82rem; } }
+.home-swahili .eyebrow, .home-swahili .school-h2 { display: block; text-align: center; }
+@media (min-width: 900px) { .home-swahili .quick-grid { grid-template-columns: repeat(3, 1fr); } }
+
+/* Staff link: small, last line of the page */
+.footer-staff { font-size: .75rem; }
+.footer-staff a { color: inherit; opacity: .7; }
+.footer-staff a:hover, .footer-staff a:focus-visible { opacity: 1; text-decoration: underline; }
+
+/* Windows High Contrast: keep the dark logo and the menu button visible */
+@media (forced-colors: active) {
+    .gov-logo { background: #fff; border-radius: 8px; padding: 4px; forced-color-adjust: none; }
+    .nav-toggle span { background: ButtonText; }
+}
+.head-message-person { margin-inline: auto; width: 100%; }
+@media (min-width: 620px) and (max-width: 860px) { .highlights-grid { grid-template-columns: repeat(3, 1fr); } .highlight { padding: 16px 12px; } }
+@media (min-width: 900px) { .resource-cards .photo-cards-grid { grid-template-columns: repeat(3, minmax(0, 300px)); justify-content: center; } }
+@media (min-width: 480px) and (max-width: 900px) { .school-glance .facts-band { display: grid; grid-template-columns: 1fr 1fr; } }

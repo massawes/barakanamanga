@@ -95,3 +95,7 @@ so the owner can continue from any terminal. The owner writes Swahili: reply in 
   card on the home photo, alert bar on every page of both sites + blinking NEW badge (NECTA_NEW_DAYS = 45 days), news card,
   announcement, WhatsApp share, division table on results.php?form=. No numbers are typed by hand.
 - 2026-12-24: OWNER: WhatsApp icon (navbar.php) uses the SCHOOL number 255755958326; never put the owner's personal number on the website.
+- 2027-01-01: OWNER: **Staff login hidden from the top** (top bar, phone menu and Quick Links); one small "Staff login" link is the last line of
+  the footer (rel nofollow). Dashboard link still shows in the top bar when signed in. Header, menu, home photo and cards are centred:
+  block "Centred, aligned layout (owner 2027-01-01)" at the end of style.css. Name sits at the top of the home photo, results card at the bottom (faces clear).
+  TO DECIDE: login lock-out is per session only (admin/login.php), so clearing cookies resets it; suggested to the owner: lock by IP/username too.
