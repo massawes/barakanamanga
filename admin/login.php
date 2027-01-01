@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../includes/bootstrap.php';
+require_once __DIR__ . '/../includes/login-guard.php';
 
 if (is_admin_logged_in()) {
     redirect(base_url() . '/admin/dashboard.php');
@@ -13,7 +14,7 @@ if ($adminCount === 0) {
 
 $error = null;
 
-// Very simple brute-force slow-down: track failed attempts in session.
+// Second, simple limit in the session. The real protection (by username and IP) is includes/login-guard.php.
 if (empty($_SESSION['login_attempts'])) {
     $_SESSION['login_attempts'] = 0;
     $_SESSION['login_locked_until'] = 0;
@@ -32,7 +33,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $stmt->execute(['u' => $username]);
         $admin = $stmt->fetch();
 
-        if ($admin && password_verify($password, $admin['password'])) {
+        // Use the stored spelling of the username, so "Admin" and "admin" are counted together.
+        $attempt = login_guard_begin($pdo, $admin ? $admin['username'] : $username);
+
+        if ($attempt === 0) {
+            http_response_code(429);
+            $error = 'Too many wrong passwords. Please wait ' . LOGIN_WINDOW_MIN . ' minutes, then try again.';
+        } elseif ($admin && password_verify($password, $admin['password'])) {
+            login_guard_success($pdo, $attempt);
             $_SESSION['login_attempts'] = 0;
             $mustChange = !empty($admin['must_change_password']);
             admin_login((int) $admin['id'], $admin['username'], $admin['role'], (bool) ($admin['is_super_admin'] ?? false), $mustChange);

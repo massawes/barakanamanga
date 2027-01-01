@@ -98,4 +98,5 @@ so the owner can continue from any terminal. The owner writes Swahili: reply in 
 - 2027-01-01: OWNER: **Staff login hidden from the top** (top bar, phone menu and Quick Links); one small "Staff login" link is the last line of
   the footer (rel nofollow). Dashboard link still shows in the top bar when signed in. Header, menu, home photo and cards are centred:
   block "Centred, aligned layout (owner 2027-01-01)" at the end of style.css. Name sits at the top of the home photo, results card at the bottom (faces clear).
-  TO DECIDE: login lock-out is per session only (admin/login.php), so clearing cookies resets it; suggested to the owner: lock by IP/username too.
+  Login protection: includes/login-guard.php counts wrong passwords in table login_attempts (auto-created): 5 per username+IP, 20 per IP, 20 per username,
+  within 15 minutes; clearing cookies does not help. Unlock everybody: DELETE FROM login_attempts; (tested locally: 6 cases; 16 pages x 4 phone/tablet widths no overflow).
