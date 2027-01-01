@@ -3261,3 +3261,9 @@ body.nav-open .assistant-widget { display: none; }
 @media (min-width: 620px) and (max-width: 860px) { .highlights-grid { grid-template-columns: repeat(3, 1fr); } .highlight { padding: 16px 12px; } }
 @media (min-width: 900px) { .resource-cards .photo-cards-grid { grid-template-columns: repeat(3, minmax(0, 300px)); justify-content: center; } }
 @media (min-width: 480px) and (max-width: 900px) { .school-glance .facts-band { display: grid; grid-template-columns: 1fr 1fr; } }
+/* Phone menu: the other-website button is a full-width, centred button with space above it */
+@media (max-width: 1100px) {
+    .main-nav > ul > li.nav-site-switch { margin: 16px 0 0; border-bottom: 0; }
+    .main-nav > ul > li.nav-site-switch > a.site-switch-btn { display: flex; width: 100%; margin: 0; min-height: 46px; align-items: center; justify-content: center; gap: 8px; border-radius: 10px; }
+}
+@media (max-width: 600px) { .hero-single-overlay > .container { gap: 200px; } .hero-div span { white-space: nowrap; font-size: .6rem; } .portal-search button { justify-content: center; } }
